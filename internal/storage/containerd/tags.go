@@ -115,7 +115,7 @@ func (t *tagService) Tag(ctx context.Context, tag string, desc distribution.Desc
 	}
 
 	// Unpack the image layers into snapshotter snapshots so that the image is ready to run immediately.
-	// Without this, containerd would unpack on first container creation, causing a slow startup.
+	// Without this, the default snapshotter would unpack on first container creation, causing a slow startup.
 	cImg := client.NewImage(t.client, img)
 	if err = cImg.Unpack(ctx, ""); err != nil {
 		log.WithError(err).Warn("Failed to unpack image. The image will be unpacked on first use.")
